@@ -1,0 +1,12 @@
+body {
+  background: #f7f7f7;
+}
+
+.card {
+  background: white;
+  border-radius: 10px;
+}
+
+h3, h2 {
+  color: #333;
+}

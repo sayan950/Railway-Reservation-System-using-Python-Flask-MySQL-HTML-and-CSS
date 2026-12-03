@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="text-center">
+  <h2>Welcome, {{ username }} 👋</h2>
+  <p class="lead">Select an option below to continue</p>
+  <div class="d-flex justify-content-center gap-3 mt-4 flex-wrap">
+    <a href="/book_ticket" class="btn btn-outline-primary btn-lg">Book Ticket</a>
+    <a href="/ticket_status" class="btn btn-outline-success btn-lg">Check Ticket Status</a>
+    <a href="/cancel_ticket" class="btn btn-outline-danger btn-lg">Cancel Ticket</a>
+    <a href="/logout" class="btn btn-outline-dark btn-lg">Logout</a>
+  </div>
+</div>
+{% endblock %}

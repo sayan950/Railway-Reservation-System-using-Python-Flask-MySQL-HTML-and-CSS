@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Check Ticket Status</h3>
+<form method="POST" class="mb-3">
+  <label>Enter PNR</label>
+  <input type="text" name="pnr" class="form-control mb-3" required>
+  <button type="submit" class="btn btn-success">Check Status</button>
+</form>
+
+{% if ticket %}
+<div class="card p-3">
+  <h5>PNR: {{ ticket[0] }}</h5>
+  <p><strong>Train No:</strong> {{ ticket[2] }}</p>
+  <p><strong>Source:</strong> {{ ticket[3] }}</p>
+  <p><strong>Destination:</strong> {{ ticket[4] }}</p>
+  <p><strong>Date:</strong> {{ ticket[5] }}</p>
+  <p><strong>Class:</strong> {{ ticket[6] }}</p>
+  <p><strong>Passengers:</strong> {{ ticket[7] }}</p>
+  <p><strong>Total Fare:</strong> ₹{{ ticket[8] }}</p>
+</div>
+{% endif %}
+{% endblock %}

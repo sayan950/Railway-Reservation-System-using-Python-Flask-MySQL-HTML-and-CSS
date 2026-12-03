@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Book Your Ticket</h3>
+<form method="POST">
+  <div class="row mb-3">
+    <div class="col">
+      <label>Source</label>
+      <input type="text" name="source" class="form-control" required>
+    </div>
+    <div class="col">
+      <label>Destination</label>
+      <input type="text" name="destination" class="form-control" required>
+    </div>
+  </div>
+  <div class="mb-3">
+    <label>Date of Journey</label>
+    <input type="date" name="date" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>Class</label>
+    <select name="class" class="form-select" required>
+      <option>1AC</option>
+      <option>2AC</option>
+      <option>3AC</option>
+      <option>Sleeper</option>
+    </select>
+  </div>
+  <div class="mb-3">
+    <label>Number of Passengers</label>
+    <input type="number" name="num_passengers" id="num_passengers" class="form-control" min="1" required>
+  </div>
+
+  <div id="passenger_details"></div>
+
+  <button type="submit" class="btn btn-primary mt-3">Book Ticket</button>
+</form>
+
+<script>
+  const numInput = document.getElementById('num_passengers');
+  const passengerDiv = document.getElementById('passenger_details');
+  numInput.addEventListener('change', () => {
+    passengerDiv.innerHTML = '';
+    const count = parseInt(numInput.value);
+    for (let i = 1; i <= count; i++) {
+      passengerDiv.innerHTML += `
+        <div class="border p-2 my-2">
+          <label>Passenger ${i} Name</label>
+          <input type="text" name="pname${i}" class="form-control mb-2" required>
+          <label>Age</label>
+          <input type="number" name="page${i}" class="form-control" required>
+        </div>`;
+    }
+  });
+</script>
+{% endblock %}
